@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<types:mule xmlns:types="http://www.mulesoft.org/schema/mule/types">
+  <types:catalog>
+    <types:type name="Etudiantjson" format="json">
+      <types:shape format="weave" example="examples/Etudiant.json"><![CDATA[%dw 2.0
+
+type Etudiantjson = {|
+  code: Number {"typeId": "int"}, 
+  nom: String, 
+  prenom: String, 
+  age: String, 
+  parcours: String
+|} {"example": "{\\\"code\\\":1,\\\"nom\\\":\\\"sara\\\",\\\"prenom\\\":\\\"alaimi\\\",\\\"age\\\":\\\"21\\\",\\\"parcours\\\":\\\"developpement\\\"}"}
+
+]]></types:shape>
+    </types:type>
+    <types:type name="Etudiantxml" format="xml">
+      <types:example format="xml" element="Etudiant" location="examples/Etudiant.xml"/>
+    </types:type>
+  </types:catalog>
+</types:mule>

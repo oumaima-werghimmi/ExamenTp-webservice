@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:wsc="http://www.mulesoft.org/schema/mule/wsc" xmlns:jms="http://www.mulesoft.org/schema/mule/jms"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/jms http://www.mulesoft.org/schema/mule/jms/current/mule-jms.xsd
+http://www.mulesoft.org/schema/mule/wsc http://www.mulesoft.org/schema/mule/wsc/current/mule-wsc.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="4a7ae1eb-4754-46a9-9d97-98e49e7160cd" basePath="/etudiantEsb">
+		<http:listener-connection host="localhost" port="8082" />
+	</http:listener-config>
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="a1b1ef0a-6f28-4edc-af5a-bc1955c61bcb" basePath="/myservice" >
+		<http:request-connection host="localhost " port="8086" />
+	</http:request-config>
+	<http:listener-config name="HTTP_Listener_config1" doc:name="HTTP Listener config" doc:id="8a979c43-9556-48a0-bd95-7c987d3f337a" >
+		<http:listener-connection host="localhost" port="8087" />
+	</http:listener-config>
+	<flow name="revisionFlow" doc:id="605a182c-6f04-4166-bcd5-eb8ccef6e3a0" >
+		<http:listener doc:name="Listener" doc:id="a57a72a6-b201-4fb1-b823-de1aa5c06e33" config-ref="HTTP_Listener_config1" path="/esb/{idm}"/>
+		<set-variable value="#[attributes.uriParams.idm]" doc:name="Set Variable" doc:id="87c81385-7876-4707-9593-33df344dde98" variableName="id"/>
+		<http:request method="GET" doc:name="Request" doc:id="4e4ac840-fec2-46c5-8897-8e81d6f038de" config-ref="HTTP_Request_configuration" path='#["/medicaments/" ++ vars.id]'/>
+	</flow>
+</mule>
